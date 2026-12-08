@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Component, useEffect } from 'react'
 import { useRoute } from './lib/router.js'
 import { getTheme } from './lib/prefs.js'
 import Shell from './components/Shell.jsx'
@@ -11,6 +11,23 @@ import DocsPage from './pages/DocsPage.jsx'
 import SearchPage from './pages/SearchPage.jsx'
 
 const SECTION_ROUTES = ['components', 'screens', 'blocks', 'illustrations', 'motion']
+
+class ErrorBoundary extends Component {
+  state = { err: null }
+  static getDerivedStateFromError(err) {
+    return { err }
+  }
+  render() {
+    if (this.state.err)
+      return (
+        <div className="page">
+          <h1>Something broke</h1>
+          <pre style={{ whiteSpace: 'pre-wrap', fontSize: 13 }}>{String(this.state.err)}</pre>
+        </div>
+      )
+    return this.props.children
+  }
+}
 
 export default function App() {
   const route = useRoute()
@@ -30,5 +47,9 @@ export default function App() {
   else if (SECTION_ROUTES.includes(head)) page = <LibraryPage section={head} />
   else page = <HomePage />
 
-  return <Shell route={route}>{page}</Shell>
+  return (
+    <ErrorBoundary>
+      <Shell route={route}>{page}</Shell>
+    </ErrorBoundary>
+  )
 }
