@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Board – React component · affectUI</title>
+    <link rel="canonical" href="https://www.affectui.com/components/agent-board" />
+    <meta name="description" content="Every agent you run, the projects they work on and what comes out of it on one board – a line for who worked where, and sign-offs waiting for you in red. Part…" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="affectUI" />
+    <meta property="og:title" content="Agent Board – React component · affectUI" />
+    <meta property="og:description" content="Every agent you run, the projects they work on and what comes out of it on one board – a line for who worked where, and sign-offs waiting for you in red. Part…" />
+    <meta property="og:url" content="https://www.affectui.com/components/agent-board" />
+    <meta property="og:image" content="https://www.affectui.com/og.jpg?v=3" />
+    <meta property="og:image:secure_url" content="https://www.affectui.com/og.jpg?v=3" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content="affectUI – UI for AI agents: React components for what agents do" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@affectui" />
+    <meta name="twitter:creator" content="@flohoeller" />
+    <meta name="twitter:title" content="Agent Board – React component · affectUI" />
+    <meta name="twitter:description" content="Every agent you run, the projects they work on and what comes out of it on one board – a line for who worked where, and sign-offs waiting for you in red. Part…" />
+    <meta name="twitter:image" content="https://www.affectui.com/og.jpg?v=3" />
+    <meta name="twitter:image:alt" content="affectUI – UI for AI agents: React components for what agents do" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"affectUI","item":"https://www.affectui.com/"},{"@type":"ListItem","position":2,"name":"Components","item":"https://www.affectui.com/components"},{"@type":"ListItem","position":3,"name":"Agent Board","item":"https://www.affectui.com/components/agent-board"}]},{"@type":"SoftwareSourceCode","name":"Agent Board (affectUI)","description":"Every agent you run, the projects they work on and what comes out of it on one board – a line for who worked where, and sign-offs waiting for you in red","url":"https://www.affectui.com/components/agent-board","programmingLanguage":"TypeScript","runtimePlatform":"React","isAccessibleForFree":false,"dateCreated":"2026-12-06","author":{"@id":"https://www.affectui.com/#organization"}}]}</script>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)" />
+    <script>
+      try {
+        const t = localStorage.getItem("theme");
+        if (t) document.documentElement.dataset.theme = t;
+        // Components switch with a .dark class, the shadcn convention – set it for "system" too
+        const dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+        // Signed in last time and the session is still stored: the top bar hides "Log In" (and "Get Pro" for members)
+        // until the app shows the profile – see aui-member in src/site/auth.ts
+        const m = JSON.parse(localStorage.getItem("aui-member") || "null");
+        const session = Object.keys(localStorage).some((k) => k.startsWith("sb-") && k.endsWith("-auth-token"));
+        if (m && session && (m.plan === "pro" || m.plan === "none")) document.documentElement.dataset.member = m.plan;
+      } catch {}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BIaOzCBe.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BpQH8Ho1.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-BkAXpnfr.js">
+    <link rel="modulepreload" crossorigin href="/assets/preload-helper-DjzSQ1t3.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-CTsRTJUX.js">
+    <link rel="modulepreload" crossorigin href="/assets/Copy01Icon-VQmmPQeV.js">
+    <link rel="modulepreload" crossorigin href="/assets/Tick02Icon-Df9PaTKk.js">
+    <link rel="modulepreload" crossorigin href="/assets/HugeiconsIcon-C2cDExRS.js">
+    <link rel="modulepreload" crossorigin href="/assets/icons-CJuGk0dr.js">
+    <link rel="modulepreload" crossorigin href="/assets/supabase-DZKEQN-e.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DqDG1LxD.css">
+  </head>
+  <body>
+    <div id="root"><div data-prerender style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:normal;border:0"><nav><a href="/">affectUI</a> · <a href="/components">Components</a> · <a href="/screens">Screens</a> · <a href="/blocks">Blocks</a> · <a href="/illustrations">Illustrations</a> · <a href="/motion">Motion</a> · <a href="/docs/introduction">Docs</a> · <a href="/guides">Guides</a> · <a href="/compare">Compare</a> · <a href="/pricing">Pricing</a> · <a href="/changelog">Changelog</a></nav><main><p><a href="/">affectUI</a> › <a href="/components">Components</a> › <a href="/category/agents">Agents</a></p>
+<h1>Agent Board</h1>
+<p>Every agent you run, the projects they work on and what comes out of it on one board – a line for who worked where, and sign-offs waiting for you in red.</p>
+<p>Part of <a href="/pricing">affectUI Pro</a>. Install: <code>npx shadcn@latest add https://www.affectui.com/r/agent-board.json</code> · Import from <code>@/components/ui/agent-board</code></p>
+<h2>When to use</h2><ul><li>Showing every agent you run – Claude Code, Codex, your own bots – and which projects each of them is working on right now</li><li>A live overview for a team with many agents: who touched which repo, inbox or board, and what came out of it</li><li>Making sign-offs hard to miss: a project that waits for you turns red with a Review button</li></ul><h2>When not to use</h2><ul><li>Who started whom inside one run – use Agent Tree</li><li>A list of background tasks to approve, retry or open one by one – use Agent Inbox</li><li>One run that forks into sub-agents and joins back over time – use Agent Branches</li></ul><h2>Usage</h2><pre><code>import { AgentBoard, type BoardAgent, type BoardProject, type BoardOutput, type BoardUpdate } from &quot;@/components/ui/agent-board&quot;;
+
+const agents: BoardAgent[] = [
+  { id: &quot;claude&quot;, name: &quot;Claude Code&quot;, logo: &lt;ClaudeLogo /&gt;, tone: &quot;orange&quot; },
+  { id: &quot;codex&quot;, name: &quot;Codex&quot;, logo: &lt;OpenAILogo /&gt;, tone: &quot;blue&quot; },
+];
+const projects: BoardProject[] = [
+  { id: &quot;billing&quot;, name: &quot;billing-api&quot;, source: { name: &quot;GitHub&quot;, logo: &lt;GitHubLogo /&gt; } },
+  { id: &quot;support&quot;, name: &quot;Support inbox&quot;, source: { name: &quot;Intercom&quot;, logo: &lt;IntercomLogo /&gt; } },
+];
+const outputs: BoardOutput[] = [
+  { id: &quot;prs&quot;, name: &quot;Pull requests&quot;, icon: &lt;FolderLogo /&gt; },
+  { id: &quot;replies&quot;, name: &quot;Replies&quot;, icon: &lt;FolderLogo /&gt; },
+];
+const updates: BoardUpdate[] = [
+  { id: &quot;u1&quot;, agent: &quot;codex&quot;, project: &quot;billing&quot;, text: &quot;Opened PR #598 – retry failed webhooks&quot;, output: &quot;prs&quot;, ref: &quot;#598&quot; },
+  { id: &quot;u2&quot;, agent: &quot;claude&quot;, project: &quot;support&quot;, text: &quot;Answered 14 billing tickets&quot;, output: &quot;replies&quot;, ref: &quot;#4812&quot; },
+];
+
+export function Board() {
+  return &lt;AgentBoard agents={agents} projects={projects} outputs={outputs} updates={updates} /&gt;;
+}</code></pre><h2>Props</h2><table><thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>agents</code></td><td><code>BoardAgent[]</code></td><td></td><td>{ id, name, logo?, tone?, status? } – the top row; without a logo an agent gets its pixel mark, tone colours its lines and sparks</td></tr><tr><td><code>projects</code></td><td><code>BoardProject[]</code></td><td></td><td>{ id, name, source?, needs? } – the middle row; needs { agent?, text } turns it red with Needs you and Review</td></tr><tr><td><code>outputs</code></td><td><code>BoardOutput[]</code></td><td></td><td>{ id, name, icon? } – the bottom row, what the work turns into; left out, the board has two rows</td></tr><tr><td><code>updates</code></td><td><code>BoardUpdate[]</code></td><td></td><td>{ id, agent, project, text, output?, ref? } – oldest first; they draw the lines, fill the counts and the activity bars</td></tr><tr><td><code>onReview</code></td><td><code>(project) =&gt; void</code></td><td></td><td>A click on Review on a project that waits for you</td></tr><tr><td><code>title</code></td><td><code>string</code></td><td></td><td>A name for screen readers – &quot;Agent board&quot; by default</td></tr><tr><td><code>className</code></td><td><code>string</code></td><td></td><td>An extra class on the root</td></tr></tbody></table><h2>Accessibility</h2><ul><li>The rows are lists named Agents, Projects and Outputs; every card is reachable with Tab</li><li>Each card is named with what matters – &quot;Claude Code: working, 4 updates&quot;, &quot;billing-api, needs you: Sign off the Stripe v2 migration&quot;, &quot;Pull requests: 3, latest #603&quot;</li><li>Review is a real button inside its project</li><li>Each new update is announced – &quot;Codex: Opened PR #604 in Design system&quot;</li><li>The lines, sparks and activity bars are decoration and hidden from screen readers</li><li>A focus ring shows only for the keyboard</li></ul><h2>Responsive</h2><ul><li>Fills its container&#39;s width, one column per card in each row</li><li>Below 640px the lines step aside: the agents and outputs wrap two to a row, the projects stack</li><li>Long names and updates end in … and show in full on hover</li><li>Dark mode built in: switches when an ancestor (usually &lt;html&gt;) has the class dark or data-theme=&quot;dark&quot;</li></ul><h2>Requirements</h2><ul><li>React 19</li></ul><h2>Related</h2><ul><li><a href="/components/agent-tree">Agent Tree</a> – Who started whom – an orchestrator and its sub-agents as a live tree, with status, cost and time on every card, costs rolling up each branch, and branches that fold to one line</li><li><a href="/components/agent-inbox">Agent Inbox</a> – All your background agent tasks in one calm list – live status tags, filter tabs, and rows that unfold to the last steps with Approve, Reject, Retry or Open</li><li><a href="/components/agent-branches">Agent Branches</a> – One agent run that forks into sub-agents and joins back, drawn like a git graph – lanes curve out in their own colour, work runs in parallel, the lead waits at the join</li><li><a href="/components/agent-metro-map">Agent Metro Map</a> – A multi-agent run drawn as a metro map – every agent a line, every step a station, lines meeting at an interchange where work is handed over, a train riding each one</li></ul></main></div></div>
+  </body>
+</html>
